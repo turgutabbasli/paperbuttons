@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Buttons: draw a button, then press it</title>
+<meta name="description" content="Draw shapes on paper with a marker. Your webcam turns them into working buttons for sounds, speech and a game.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ffd52e'/><path d='M7 9c6-3 13-2 18 0 1 5 1 10-1 15-6 1-12 1-17-1-1-5-1-9 0-14z' fill='white' stroke='%23191919' stroke-width='3' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap"><link rel="stylesheet" href="style.css">
+</head><body>
+<main>
+  <header><h1>Draw a button.<br>Now press it.</h1><p>Draw shapes on paper with a thick marker and point a camera at the page. Every closed shape becomes a working button.</p></header>
+  <section class="bench">
+    <div class="view"><canvas id="view" width="960" height="720" aria-label="Camera picture with the buttons it found"></canvas><p id="note" role="status"></p></div>
+    <div class="tools" id="tools"></div>
+    <aside>
+      <div class="tabs" role="tablist" id="tabs"><button role="tab" data-m="sound">Sounds</button><button role="tab" data-m="talk">Talking board</button><button role="tab" data-m="game">Game</button></div>
+      <div id="panel"></div>
+    </aside>
+  </section>
+  <section class="how"><h2>Set it up in a minute</h2><ol><li><b>Draw.</b> Use a thick, dark marker on white paper. Close every shape. Leave the edge of the page empty.</li><li><b>Aim.</b> Prop a phone above the page, or tilt your laptop lid down until the whole page is in view.</li><li><b>Read.</b> Take your hands away and choose “Read my page”. Then touch a shape with one finger and hold it for a moment.</li></ol></section>
+  <section class="how"><h2>How it works</h2>
+    <p>There is no AI service and no vision library behind this. The code finds ink by comparing each spot with its surroundings, so uneven light is fine. A closed outline cuts off a patch of paper, and that patch becomes a button.</p>
+    <p>When a hand comes in, the code looks for changes in colour. A shadow makes paper darker but keeps its colour, so shadows are ignored. The hand enters over the edge of the page, and its farthest point is the fingertip. If the tip rests on a shape for a moment, the button is pressed.</p>
+    <div id="numbers"></div>
+    <h3>Good to know</h3><ul><li>A camera cannot feel touch. Holding a finger still just above the paper also counts as a press.</li><li>It sees one fingertip per hand, so two hands can press two buttons.</li><li>The picture stays on your device. Nothing is recorded or sent.</li></ul></section>
+</main><script type="module" src="app.js"></script></body></html>

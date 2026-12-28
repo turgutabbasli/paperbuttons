@@ -1,0 +1,19 @@
+{
+ "scenes": 120,
+ "pagesReadRight": 1,
+ "presses": 360,
+ "onlyRightButton": 0.997,
+ "wrongButton": 0,
+ "simpleMethod": {
+  "onlyRightButton": 0.108,
+  "wrongButton": 0.231
+ },
+ "bySkinTone": [
+  1,
+  1,
+  0.983,
+  1,
+  1,
+  1
+ ]
+}

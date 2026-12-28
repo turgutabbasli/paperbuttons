@@ -1,0 +1,14 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { W, H, N, scan, Tracker } from './vision.js'; import { seeded, circle, rect, scene, shoot, SKIN } from './synth.js';
+const r = seeded(1), make = (lines, o = {}) => { const sc = scene({ lines, ...o }), f = shoot(sc); return { sc, f, page: scan(f) }; };
+const push = (sc, f, page, h, n = 6) => { const t = new Tracker(f, page), got = []; for (let i = 0; i < n; i++) got.push(...t.step(shoot(sc, { dx: 0.3, dy: 1, ...h })).pressed); return { got, t }; };
+test('closed shapes become buttons in reading order', () => { const { page } = make([circle(230, 70, 25, r), rect(50, 50, 50, 45, r), circle(150, 160, 28, r)]); assert.equal(page.buttons.length, 3); assert.ok(page.buttons[0].x < page.buttons[1].x && page.buttons[2].y > 130); });
+test('an open shape is not a button', () => assert.equal(make([circle(160, 120, 30, r, 1.2)]).page.buttons.length, 0));
+test('a letter inside a shape does not make a second button', () => assert.equal(make([rect(100, 70, 90, 90, r), circle(145, 115, 15, r)]).page.buttons.length, 1));
+test('piano keys that share lines are separate buttons', () => assert.equal(make([rect(40, 60, 240, 100, r), ...[1, 2, 3].map((k) => [[40 + k * 60, 59], [40 + k * 60, 161]])]).page.buttons.length, 4));
+test('an empty page has no buttons', () => assert.equal(make([]).page.buttons.length, 0));
+test('every skin tone can press, on four kinds of desk', () => { for (const desk of [[96, 70, 52], [40, 40, 44], [170, 150, 130], [205, 205, 205]]) { const { sc, f, page } = make([circle(90, 90, 26, r), circle(220, 90, 26, r)], { desk }); SKIN.forEach((_, tone) => assert.deepEqual(push(sc, f, page, { x: 220, y: 90, tone }).got, [1], `tone ${tone}, desk ${desk}`)); } });
+test('the arm crossing a button does not press it', () => { const { sc, f, page } = make([circle(160, 60, 24, r), circle(180, 150, 24, r)]); assert.deepEqual(push(sc, f, page, { x: 160, y: 60 }).got, [0]); });
+test('a hand rushing past presses nothing', () => { const { sc, f, page } = make([circle(160, 100, 24, r)]), t = new Tracker(f, page), got = []; for (let x = 20; x < 310; x += 14) got.push(...t.step(shoot(sc, { x, y: 100, dx: 0.2, dy: 1 })).pressed); assert.deepEqual(got, []); });
+test('no hand, no press, even when the light changes', () => { const { sc, f, page } = make([circle(160, 100, 24, r)]), t = new Tracker(f, page); for (const g of [0.8, 1, 1.2]) { const c = shoot(sc).map((v, i) => (i % 4 === 3 ? 255 : v * g)); const s = t.step(c); assert.equal(s.pressed.length + s.tips.length, 0); } });
+test('it notices when the page has moved', () => { const a = make([circle(160, 100, 24, r), rect(40, 50, 50, 50, r)]), b = shoot(scene({ lines: [circle(178, 118, 24, r), rect(58, 68, 50, 50, r)] })), t = new Tracker(a.f, a.page); let m = false; for (let i = 0; i < 10; i++) m = t.step(b).moved; assert.ok(m); });
