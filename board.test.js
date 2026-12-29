@@ -1,0 +1,8 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { pack, unpack, simplify, sheet } from './board.js'; import { scan } from './vision.js'; import { seeded, circle, rect, scene, shoot } from './synth.js';
+const r = seeded(2), lines = [circle(90, 90, 28, r), rect(150, 60, 60, 50, r), circle(250, 150, 30, r)], words = ['Su', 'Bəli, çox sağ ol', '💧', ''];
+test('a link brings back the words and the same buttons', () => { const b = unpack(pack({ lines, words, mode: 'talk' })); assert.deepEqual(b.words, words); assert.equal(b.mode, 'talk'); const [p, q] = [lines, b.lines].map((l) => scan(shoot(scene({ lines: l }))).buttons); assert.equal(q.length, 3); p.forEach((x, k) => assert.ok(Math.hypot(x.x - q[k].x, x.y - q[k].y) < 2)); });
+test('a link stays short enough to send', () => assert.ok(pack({ lines, words, mode: 'talk' }).length < 1500));
+test('a long wobbly line loses points but not its shape', () => { const p = Array.from({ length: 400 }, (_, i) => [100 + 50 * Math.cos(i / 63.5), 100 + 50 * Math.sin(i / 63.5)]), s = simplify(p); assert.ok(s.length < 60); for (const [x, y] of s) assert.ok(Math.abs(Math.hypot(x - 100, y - 100) - 50) < 1); });
+test('broken links are refused and odd values are made safe', () => { for (const t of ['', 'abc', btoa('{"w":1,"l":[]}'), btoa('null')]) assert.equal(unpack(t), null); const b = unpack(btoa(JSON.stringify({ m: 'x', w: ['a'.repeat(999), 5], l: [[-50, 'k', 9999, 40], 7] }))); assert.deepEqual(b, { mode: 'sound', words: ['a'.repeat(60), '5'], lines: [[[0, 0], [320, 40]]] }); });
+test('words on the printed page cannot add markup', () => assert.ok(!sheet(lines, [{ x: 1, y: 1, width: 50, word: '<script>"' }]).includes('<script')));

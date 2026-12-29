@@ -18,9 +18,10 @@
     </aside>
   </section>
   <section class="how"><h2>Set it up in a minute</h2><ol><li><b>Draw.</b> Use a thick, dark marker on white paper. Close every shape. Leave the edge of the page empty.</li><li><b>Aim.</b> Prop a phone above the page, or tilt your laptop lid down until the whole page is in view.</li><li><b>Read.</b> Take your hands away and choose “Read my page”. Then touch a shape with one finger and hold it for a moment.</li></ol></section>
+  <section class="how"><h2>Pass a board on</h2><p>Make a board on screen, type the words, and copy the link. Whoever opens it gets the same shapes and words. They can print the board, lay it under a camera and press it. Recorded voices stay with you and are not part of the link.</p></section>
   <section class="how"><h2>How it works</h2>
     <p>There is no AI service and no vision library behind this. The code finds ink by comparing each spot with its surroundings, so uneven light is fine. A closed outline cuts off a patch of paper, and that patch becomes a button.</p>
     <p>When a hand comes in, the code looks for changes in colour. A shadow makes paper darker but keeps its colour, so shadows are ignored. The hand enters over the edge of the page, and its farthest point is the fingertip. If the tip rests on a shape for a moment, the button is pressed.</p>
     <div id="numbers"></div>
-    <h3>Good to know</h3><ul><li>A camera cannot feel touch. Holding a finger still just above the paper also counts as a press.</li><li>It sees one fingertip per hand, so two hands can press two buttons.</li><li>The picture stays on your device. Nothing is recorded or sent.</li></ul></section>
-</main><script type="module" src="app.js"></script></body></html>
+    <h3>Good to know</h3><ul><li>A camera cannot feel touch. Holding a finger still just above the paper also counts as a press.</li><li>It sees one fingertip per hand, so two hands can press two buttons.</li><li>The picture stays on your device. Voices you record are kept in this browser only.</li></ul></section>
+</main><div id="sheet" aria-hidden="true"></div><script type="module" src="app.js"></script></body></html>

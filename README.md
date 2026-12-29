@@ -16,6 +16,10 @@ Draw closed shapes on white paper with a thick marker and point a webcam or phon
 
 It is plain JavaScript with no libraries, no AI service and no server. The picture never leaves the device.
 
+## Pass a board on
+
+Make a board on screen, type the words and copy the link. Whoever opens it gets the same shapes and words, and can print them and press the paper. The board travels inside the link itself, so there is still no server. You can also record your own voice for a button. Recordings stay in your browser and are not part of the link.
+
 ## What testing changed
 
 `node evaluate.js` draws pretend camera pictures with a known right answer: six skin tones, warm and cold light, shadows, camera noise and four kinds of desk.
@@ -40,8 +44,8 @@ It is plain JavaScript with no libraries, no AI service and no server. The pictu
 
 ```
 python -m http.server 8000   # then open http://localhost:8000
-node --test                  # 10 tests
+node --test                  # 15 tests
 node evaluate.js             # about a minute, writes results.json
 ```
 
-Made for the Silicon Valley Buildathon with help from Claude (AI). Font: Familjen Grotesk (Google Fonts). MIT license.
+First built for the Silicon Valley Buildathon. Links, printing and recorded voices were added for Dev Winter of Creativity. Made with help from Claude (AI). Font: Familjen Grotesk (Google Fonts). MIT license.
